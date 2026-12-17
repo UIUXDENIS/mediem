@@ -1,0 +1,50 @@
+.cine{position:relative;z-index:1;max-width:1100px;margin:0 auto;box-sizing:border-box;width:100%;font-family:Nunito,sans-serif}
+.cine-top{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:stretch}
+.cine-q{position:relative;width:min(300px,100%);align-self:center;container-type:inline-size}
+.cine-q img{display:block;width:100%;border-radius:20px;box-shadow:0 10px 30px #0003}
+.cine-drop{flex:1 1 320px;min-height:260px;border:4px dashed #f7941d;border-radius:24px;background:#fff8dc;display:flex;flex-wrap:wrap;gap:12px;padding:16px;align-content:center;justify-content:center;align-items:center;color:#1f4e80}
+.cine-drop.over{background:#ffe9a8;border-color:#2a6fb8}
+.cine-drop p{margin:0;font-weight:900;font-size:1.2rem;text-align:center}
+.cine-drop:has(.cine-card) p{display:none}
+.cine-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:24px}
+.cine-card{padding:0;border:0;background:none;cursor:grab;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;border-radius:12px}
+.cine-card img{display:block;width:100%;border-radius:12px;box-shadow:0 4px 12px #0003;pointer-events:none}
+.cine-card:focus-visible{outline:4px solid #2a6fb8}
+.cine-drop .cine-card{width:130px}
+.cine-cards .cine-card{position:relative}
+.cine-card.used{cursor:pointer}
+.cine-card.used img{opacity:.55;outline:4px solid #2a6fb8;outline-offset:-1px}
+.cine-card.used::after{content:"✓";position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:#2a6fb8;color:#fff;border:2px solid #fff;font:900 16px/28px Nunito,sans-serif;text-align:center}
+.cine-ghost{position:fixed;z-index:999;width:120px;pointer-events:none;transform:translate(-50%,-50%) rotate(4deg);border-radius:12px;box-shadow:0 12px 30px #0005}
+.cine-reset{display:block;margin:16px auto 0;padding:10px 22px;border:0;border-radius:99px;background:#2a6fb8;color:#fff;font:800 1rem Nunito,sans-serif;cursor:pointer}
+.cine-head{align-items:center;text-align:center;gap:10px;margin-bottom:20px}
+.cine-head .badge{align-self:center}
+.cine-q{width:min(260px,100%)}
+.cine-reset{font-family:inherit}
+@media(max-width:700px){.cine-q{width:190px}.cine-drop{flex-basis:100%;min-height:190px}}
+.cine-q{width:min(400px,100%);container-type:normal}
+#face .cine-cards{grid-template-columns:repeat(4,1fr);max-width:760px;margin-inline:auto}
+@media(max-width:700px){.cine-q{width:100%}#face .cine-cards{grid-template-columns:repeat(2,1fr)}.nav{white-space:nowrap}.nav a{padding:8px 9px;font-size:13px}}
+
+#ce .cine-cards{grid-template-columns:repeat(5,1fr);max-width:860px;margin-inline:auto}
+@media(max-width:700px){#ce .cine-cards{grid-template-columns:repeat(3,1fr)}.nav a{padding:8px 6px;font-size:12px}}
+
+#cum .cine-cards,#emotii .cine-cards{grid-template-columns:repeat(7,1fr);max-width:1000px;margin-inline:auto}
+@media(max-width:900px){#cum .cine-cards,#emotii .cine-cards{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:700px){#cum .cine-cards,#emotii .cine-cards{grid-template-columns:repeat(3,1fr)}.nav{max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none;box-sizing:border-box}.nav a{flex:none;padding:8px 9px;font-size:13px}}
+
+.cine-answer{display:flex;gap:12px;align-items:stretch;width:100%}
+.cine-answer .cine-card{flex:none;align-self:flex-start}
+.cine-answer textarea{flex:1;width:0;min-width:0;box-sizing:border-box;resize:vertical;padding:12px 14px;border:3px solid #2a6fb8;border-radius:14px;background:#fff;color:#1f4e80;font:600 16px/1.4 Nunito,sans-serif}
+.cine-answer textarea:focus{outline:4px solid #f7941d;outline-offset:1px}
+@media(max-width:700px){.cine-answer .cine-card{width:90px}.cine-answer{gap:8px}}
+.cine-drop:has(.cine-answer){min-width:0;box-sizing:border-box}
+@media(max-width:700px){
+  .sec#ce,.sec#cine,.sec#cum,.sec#emotii,.sec#face{min-height:0;padding:72px 12px 24px}
+  .cine-q{width:220px}
+  .cine-top{gap:14px}
+  .cine-drop{min-height:120px;padding:10px;gap:8px}
+  .cine-drop .cine-card{width:88px}
+  .cine-answer .cine-card{width:80px}
+  .cine-cards{gap:10px;margin-top:16px}
+}
