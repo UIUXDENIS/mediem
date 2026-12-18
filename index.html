@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEDIEM – Roata și cardurile de mediere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cine.css">
+<link rel="stylesheet" href="css/two.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<nav class="nav"><a href="#roata" class="on">Roata</a><a href="#ce">Situația</a><a href="#cine">Afectați</a><a href="#cum">Impact</a><a href="#emotii">Emoții</a><a href="#face">Soluții</a></nav>
+<div class="modebar" id="modebar">
+  <div class="seg" role="group" aria-label="Mod de joc">
+    <button type="button" data-mode="1" aria-pressed="false"> Singur</button>
+    <button type="button" data-mode="2" aria-pressed="true"> În doi</button>
+  </div>
+  <label class="pname p0"><i></i><input id="name1" maxlength="20" autocomplete="off" aria-label="Numele primei persoane"></label>
+  <label class="pname p1"><i></i><input id="name2" maxlength="20" autocomplete="off" aria-label="Numele celei de-a doua persoane"></label>
+</div>
+<main>
+<section class="sec" id="roata">
+<div class="app">
+  <section class="stage-wrap" aria-label="Roata">
+    <div class="stage">
+      <div class="ring" id="ring"></div>
+      <div class="pointer" id="pointer" aria-hidden="true">
+        <svg viewBox="-4 -4 68 92" overflow="visible"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb04a"/><stop offset="1" stop-color="#f7941d"/></linearGradient></defs>
+          <path d="M30 80 L5 27 A27 27 0 1 1 55 27 Z" fill="url(#pg)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="30" cy="27" r="9.5" fill="#fff"/><circle cx="30" cy="27" r="4.5" fill="#2a6fb8"/></svg>
+      </div>
+      <div class="wheel" id="wheel" role="img" aria-label="Roata rezolvării problemelor"></div>
+      <button class="hub" id="hub" aria-label="Învârte roata"></button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="badge">Învață să rezolvi conflicte</span>
+    <h1>Roata <span>rezolvării</span> problemelor</h1>
+    <p class="lead" id="leadRoata">Ai o problemă cu cineva? Învârte roata și descoperă ce poți face mai departe.</p>
+
+    <div class="turns" id="turns" role="group" aria-label="Al cui e rândul">
+      <span class="turns-l">Rândul lui</span>
+      <button type="button" class="turn p0 on" data-p="0"><i></i><span data-pname="0"></span></button>
+      <button type="button" class="turn p1" data-p="1"><i></i><span data-pname="1"></span></button>
+    </div>
+
+    <div class="card idle" id="card" aria-live="polite">
+      <div class="label" id="label">Soluția ta</div>
+      <div class="text" id="text">Apasă pe roată sau pe buton ca să afli.</div>
+    </div>
+
+    <div class="row">
+      <button class="spin" id="spin">Învârte roata</button>
+      <button class="sound" id="sound" aria-pressed="true">🔊 Sunet pornit</button>
+    </div>
+
+    <div class="history">
+      <h2>Ultimele soluții</h2>
+      <ol id="hist"><li class="empty" style="counter-increment:none"></li></ol>
+    </div>
+  </section>
+</div>
+</section>
+<section class="sec" id="ce">
+<div class="cine">
+  <div class="panel cine-head">
+    <span class="badge">Gândește-te împreună</span>
+    <h1>Ce s-a <span>întâmplat?</span></h1>
+    <p class="lead">Apasă pe cardurile potrivite. Poți alege mai multe.</p>
+  </div>
+  <div id="ceMount"></div>
+</div>
+</section>
+<section class="sec" id="cine">
+<div class="cine">
+  <div class="panel cine-head">
+    <span class="badge">Gândește-te împreună</span>
+    <h1>Cine a fost <span>afectat?</span></h1>
+    <p class="lead">Apasă pe cardurile potrivite. Poți alege mai multe.</p>
+  </div>
+  <div id="cineMount"></div>
+</div>
+</section>
+<section class="sec" id="cum">
+<div class="cine">
+  <div class="panel cine-head">
+    <span class="badge">Gândește-te împreună</span>
+    <h1>Cum a fost <span>afectat?</span></h1>
+    <p class="lead">Apasă pe cardurile potrivite. Poți alege mai multe.</p>
+  </div>
+  <div id="cumMount"></div>
+</div>
+</section>
+<section class="sec" id="emotii">
+<div class="cine">
+  <div class="panel cine-head">
+    <span class="badge">Gândește-te împreună</span>
+    <h1>Ce gânduri și emoții ai avut <span>în acel moment?</span></h1>
+    <p class="lead">Apasă pe cardurile potrivite. Poți alege mai multe.</p>
+  </div>
+  <div id="emotiiMount"></div>
+</div>
+</section>
+<section class="sec" id="face">
+<div class="cine">
+  <div class="panel cine-head">
+    <span class="badge">Gândește-te împreună</span>
+    <h1>Ce poți <span>face?</span></h1>
+    <p class="lead">Apasă pe cardurile potrivite, apoi scrie răspunsul. Poți alege mai multe.</p>
+  </div>
+  <div id="faceMount"></div>
+</div>
+</section>
+</main>
+
+<script src="js/players.js"></script>
+<script src="js/roata.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/cine.js"></script>
+</body>
+</html>
